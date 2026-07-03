@@ -1,0 +1,397 @@
+/* ---------------------------------------------
+   Design tokens
+--------------------------------------------- */
+:root {
+  --bg: #161D27;
+  --paper: #212B38;
+  --paper-raised: #26313F;
+  --ink: #ECEEF1;
+  --muted: #8791A1;
+  --faint: #576274;
+  --amber: #E8A33D;
+  --amber-dim: #6b5730;
+  --teal: #4FB0A5;
+  --rule: #34404F;
+  --danger: #D3684F;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius: 3px;
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 64px 20px 80px;
+  position: relative;
+}
+
+/* subtle vignette / paper grain feel without external images */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at top, rgba(232,163,61,0.05), transparent 55%),
+    radial-gradient(ellipse at bottom, rgba(0,0,0,0.35), transparent 60%);
+  z-index: 0;
+}
+
+/* ---------------------------------------------
+   Ledger container
+--------------------------------------------- */
+.ledger {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 40px 36px 28px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+}
+
+.ledger__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.ledger__title h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: 0.01em;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.ledger__subtitle {
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.ledger__date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-bottom: 4px;
+}
+
+/* ---------------------------------------------
+   Entry form — looks like writing a ledger line
+--------------------------------------------- */
+.entry-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.entry-form__no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  min-width: 28px;
+}
+
+.entry-form__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 6px 4px;
+}
+
+.entry-form__input::placeholder {
+  color: var(--faint);
+}
+
+.entry-form__submit {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--amber);
+  border: none;
+  border-radius: var(--radius);
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.entry-form__submit:hover { background: #f0b256; }
+.entry-form__submit:active { transform: scale(0.97); }
+.entry-form__submit:focus-visible,
+.filter-btn:focus-visible,
+.clear-btn:focus-visible,
+.entry-form__input:focus-visible,
+.entry-row__delete:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.ledger__rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--rule) 15%, var(--rule) 85%, transparent);
+  margin: 24px 0 8px;
+}
+
+/* ---------------------------------------------
+   Entries list
+--------------------------------------------- */
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  animation: rowIn 0.25s ease;
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.entry-row__no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  min-width: 28px;
+}
+
+/* the stamp / checkbox */
+.entry-row__stamp {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--faint);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.15s ease;
+}
+
+.entry-row__stamp:hover { border-color: var(--amber); }
+
+.entry-row__stamp:checked {
+  border-color: var(--teal);
+  background: rgba(79, 176, 165, 0.12);
+}
+
+.entry-row__stamp:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: rotate(40deg);
+}
+
+.entry-row__text {
+  flex: 1;
+  font-size: 15px;
+  color: var(--ink);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.entry-row.is-done .entry-row__text {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--faint);
+}
+
+/* diagonal "settled" stamp mark, revealed on completion */
+.entry-row__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  border-radius: 2px;
+  padding: 2px 6px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: rotate(-8deg) scale(1.4);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+
+.entry-row.is-done .entry-row__badge {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1);
+}
+
+.entry-row__delete {
+  background: transparent;
+  border: none;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius);
+  transition: color 0.15s ease;
+  line-height: 1;
+}
+
+.entry-row__delete:hover { color: var(--danger); }
+
+/* ---------------------------------------------
+   Empty state
+--------------------------------------------- */
+.empty-state {
+  display: none;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 28px 10px 8px;
+}
+
+.empty-state.is-visible { display: block; }
+
+/* ---------------------------------------------
+   Footer
+--------------------------------------------- */
+.ledger__footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tally {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.tally__item span { color: var(--ink); font-weight: 500; }
+.tally__divider { margin: 0 8px; color: var(--faint); }
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 3px;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn.is-active {
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+
+.filter-btn:hover:not(.is-active) { color: var(--ink); }
+
+.clear-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.clear-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+@media (max-width: 480px) {
+  .ledger { padding: 28px 20px 20px; }
+  .ledger__header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ledger__title h1 { font-size: 24px; }
+  .footer-actions { width: 100%; justify-content: space-between; }
+}

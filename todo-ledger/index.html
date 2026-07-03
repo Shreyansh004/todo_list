@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Ledger — Task Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ledger">
+  <header class="ledger__header">
+    <div class="ledger__title">
+      <h1>The Daily Ledger</h1>
+      <p class="ledger__subtitle">A running account of things to do</p>
+    </div>
+    <div class="ledger__date" id="today"></div>
+  </header>
+
+  <form class="entry-form" id="entry-form" autocomplete="off">
+    <span class="entry-form__no" id="next-no">001</span>
+    <input
+      type="text"
+      id="entry-input"
+      class="entry-form__input"
+      placeholder="Enter a new item into the ledger…"
+      maxlength="120"
+      required
+    >
+    <button type="submit" class="entry-form__submit" aria-label="Add entry">Record</button>
+  </form>
+
+  <div class="ledger__rule" role="separator"></div>
+
+  <ul class="entries" id="entries" aria-live="polite">
+    <!-- entries injected here -->
+  </ul>
+
+  <p class="empty-state" id="empty-state">
+    The ledger is empty. Every account starts with a first entry.
+  </p>
+
+  <footer class="ledger__footer">
+    <div class="tally">
+      <span class="tally__item"><span id="count-open">0</span> open</span>
+      <span class="tally__divider">·</span>
+      <span class="tally__item"><span id="count-done">0</span> settled</span>
+    </div>
+    <div class="footer-actions">
+      <div class="filters" id="filters" role="group" aria-label="Filter entries">
+        <button class="filter-btn is-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="open">Open</button>
+        <button class="filter-btn" data-filter="done">Settled</button>
+      </div>
+      <button class="clear-btn" id="clear-done">Clear settled</button>
+    </div>
+  </footer>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
